@@ -1,7 +1,7 @@
 FROM php:8.3-fpm-alpine
 
 RUN docker-php-ext-install mysqli \
-    && apk add --no-cache nginx
+    && apk add --no-cache nginx netcat-openbsd
 
 COPY proyecto/ /var/www/html/
 COPY docker/php-production.ini /usr/local/etc/php/conf.d/production.ini

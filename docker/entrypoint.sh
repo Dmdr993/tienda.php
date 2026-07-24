@@ -56,6 +56,22 @@ until php /var/www/html/scripts/init_db.php; do
     sleep 2
 done
 
+echo "Starting PHP-FPM..."
 php-fpm -D
 
+echo "Waiting for PHP-FPM to bind to 127.0.0.1:9000..."
+attempt=1
+max_attempts=15
+
+until nc -z 127.0.0.1 9000 >/dev/null 2>&1; do
+    if [ "$attempt" -ge "$max_attempts" ]; then
+        echo "ERROR: PHP-FPM failed to start or bind to 127.0.0.1:9000 after $max_attempts attempts." >&2
+        exit 1
+    fi
+
+    attempt=$((attempt + 1))
+    sleep 1
+done
+
+echo "PHP-FPM is ready. Starting Nginx..."
 exec "$@"
