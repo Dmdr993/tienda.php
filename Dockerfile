@@ -10,7 +10,7 @@ COPY docker/entrypoint.sh /usr/local/bin/app-entrypoint
 
 RUN chmod +x /usr/local/bin/app-entrypoint
 
-EXPOSE 8080
+EXPOSE 80 8080
 
 ENTRYPOINT ["app-entrypoint"]
 CMD ["nginx", "-g", "daemon off;"]

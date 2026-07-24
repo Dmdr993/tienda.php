@@ -10,13 +10,37 @@ case "$http_port" in
         ;;
 esac
 
-sed -i \
-    -e "s/listen 8080;/listen ${http_port};/" \
-    -e "s/listen \\[::\\]:8080;/listen [::]:${http_port};/" \
-    /etc/nginx/http.d/default.conf
+listen_ports=""
+listen_directives=""
+
+add_listen_port() {
+    port="$1"
+
+    case " $listen_ports " in
+        *" $port "*) return ;;
+    esac
+
+    listen_ports="${listen_ports} ${port}"
+    listen_directives="${listen_directives}    listen ${port};
+    listen [::]:${port};
+"
+}
+
+add_listen_port "$http_port"
+add_listen_port "8080"
+add_listen_port "80"
+
+awk -v listens="$listen_directives" '
+    /^[[:space:]]*# APP_LISTEN_DIRECTIVES$/ {
+        printf "%s", listens
+        next
+    }
+    { print }
+' /etc/nginx/http.d/default.conf > /tmp/default.conf
+mv /tmp/default.conf /etc/nginx/http.d/default.conf
 
 nginx -t
-echo "Nginx configurado para escuchar en 0.0.0.0:${http_port}."
+echo "Nginx configurado para escuchar en los puertos:${listen_ports}."
 
 attempt=1
 max_attempts=30
