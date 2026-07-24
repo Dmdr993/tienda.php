@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-http_port="${PORT:-80}"
+http_port="${PORT:-8080}"
 
 case "$http_port" in
     ''|*[!0-9]*)
@@ -10,15 +10,13 @@ case "$http_port" in
         ;;
 esac
 
-sed -ri "s/^Listen [0-9]+$/Listen ${http_port}/" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \\*:[0-9]+>/<VirtualHost *:${http_port}>/" \
-    /etc/apache2/sites-available/000-default.conf
+sed -i \
+    -e "s/listen 8080;/listen ${http_port};/" \
+    -e "s/listen \\[::\\]:8080;/listen [::]:${http_port};/" \
+    /etc/nginx/http.d/default.conf
 
-echo 'ServerName 127.0.0.1' > /etc/apache2/conf-available/servername.conf
-a2enconf servername >/dev/null
-
-apache2ctl configtest
-echo "Apache configurado para escuchar en 0.0.0.0:${http_port}."
+nginx -t
+echo "Nginx configurado para escuchar en 0.0.0.0:${http_port}."
 
 attempt=1
 max_attempts=30
@@ -33,5 +31,7 @@ until php /var/www/html/scripts/init_db.php; do
     attempt=$((attempt + 1))
     sleep 2
 done
+
+php-fpm -D
 
 exec "$@"

@@ -21,11 +21,14 @@ Tambien se pueden usar las variables `DB_HOST`, `DB_USER`, `DB_PASSWORD`,
 
 ## Produccion en Railway
 
-El repositorio incluye un `Dockerfile` y `railway.json`. Crea un servicio
-MySQL y un servicio desde este repositorio. En el servicio web, referencia
-las variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD` y
-`MYSQLDATABASE` del servicio MySQL. Configura tambien `ADMIN_USER` y
-`ADMIN_PASSWORD_HASH`.
+El repositorio incluye un `Dockerfile` y `railway.json`. El contenedor usa
+Nginx y PHP-FPM, escucha automaticamente el puerto asignado por Railway y
+expone `/health.php` para la verificacion de salud.
+
+Crea un servicio MySQL y un servicio desde este repositorio. En el servicio
+web, referencia las variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`,
+`MYSQLPASSWORD` y `MYSQLDATABASE` del servicio MySQL. Configura tambien
+`ADMIN_USER` y `ADMIN_PASSWORD_HASH`.
 
 El contenedor crea la tabla y carga productos iniciales solo cuando la tabla
 esta vacia.
