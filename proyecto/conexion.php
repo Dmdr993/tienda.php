@@ -2,6 +2,8 @@
 
 $config = require __DIR__ . '/config.php';
 
+mysqli_report(MYSQLI_REPORT_OFF);
+
 foreach (['db_host', 'db_user', 'db_password', 'db_name'] as $requiredKey) {
     if (empty($config[$requiredKey])) {
         http_response_code(500);
