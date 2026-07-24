@@ -1,5 +1,5 @@
 <?php
-
+// haisen hdp
 $config = [
     'db_host' => getenv('DB_HOST') ?: (getenv('MYSQLHOST') ?: ''),
     'db_port' => getenv('DB_PORT') ?: (getenv('MYSQLPORT') ?: '3306'),

@@ -72,7 +72,7 @@ if (empty($_SESSION['csrf_token'])) {
             </div>
             <div class="credenciales-demo__fila">
                 <span>Clave</span>
-                <code>admin123</code>
+                <code>123456</code>
             </div>
         </div>
 
