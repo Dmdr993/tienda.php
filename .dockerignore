@@ -1,0 +1,8 @@
+.git
+.gitignore
+.env
+proyecto/config.local.php
+sql
+*.zip
+*.txt
+README.md

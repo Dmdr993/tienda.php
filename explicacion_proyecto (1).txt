@@ -1,0 +1,66 @@
+EXPLICACIÓN DEL PROYECTO - SISTEMA DE PRODUCTOS EN PHP Y MYSQL
+
+El sistema permite administrar los productos de una tienda: tiene
+login y las cuatro operaciones básicas (registrar, listar, editar
+y eliminar).
+
+1. BASE DE DATOS
+Creé la base bd_tienda con una sola tabla, productos, que tiene los
+campos id, nombre, descripcion, precio, stock, categoria y
+fecha_registro. El script está en bd_tienda.sql y ya trae algunos
+productos de ejemplo para poder probar el listado sin tener que
+registrar todo a mano. En Railway la tabla y los datos iniciales se
+preparan automáticamente al iniciar el contenedor.
+
+2. CONEXIÓN
+conexion.php conecta PHP con la base usando mysqli. Los datos de
+conexión se leen desde variables de entorno, por lo que las
+credenciales no quedan escritas en el repositorio.
+
+3. LOGIN
+En login.php uso session_start() para manejar la sesión. El usuario
+y el hash seguro de la clave se configuran mediante variables de
+entorno. Si el ingreso es correcto se guarda la sesión y se pasa al
+listado; si no, muestra error.
+
+4. PROTECCIÓN DE PÁGINAS
+Hice verificar_sesion.php para no repetir la validación en cada
+archivo. Lo incluyo en index, registrar, editar y eliminar; si no
+hay sesión activa, manda de vuelta al login.
+
+5. LISTADO Y BÚSQUEDA
+En index.php hago un SELECT a productos y armo la tabla con un
+while. El buscador usa GET y un LIKE sobre el nombre; si no se
+escribe nada, muestra todos los productos.
+
+6. REGISTRAR
+registrar.php tiene el formulario que envía por POST. Antes del
+INSERT valido que no haya campos vacíos, que el precio sea número
+mayor a 0 y el stock un entero. Si algo falla no guarda nada y
+muestra el error; si todo bien, inserta y vuelve al listado.
+
+7. EDITAR
+editar.php funciona parecido, pero primero trae los datos del
+producto según el id de la URL y los precarga en el formulario. Al
+enviar, hace un UPDATE en vez de un INSERT, con las mismas
+validaciones.
+
+8. ELIMINAR
+eliminar.php recibe el id mediante POST y hace el DELETE. Le puse
+confirm() en JavaScript al botón de eliminar y un token CSRF para
+evitar solicitudes y borrados no autorizados.
+
+9. SEGURIDAD
+Todas las consultas usan sentencias preparadas (prepare + bind_param)
+en vez de meter las variables directo al SQL, para evitar inyección
+SQL. Las sesiones usan cookies seguras y los formularios que cambian
+datos validan tokens CSRF.
+
+10. PRODUCCIÓN
+El Dockerfile instala PHP 8.3, Apache y mysqli. Railway crea el
+servicio web y MySQL, ejecuta la inicialización automática y publica
+la aplicación mediante HTTPS.
+
+11. ESTILOS
+El CSS está aparte en css/style.css, para no mezclar el diseño con
+el código PHP.
