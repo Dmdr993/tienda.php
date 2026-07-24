@@ -211,6 +211,33 @@ body:has(.login-box) {
     margin-bottom: 4px;
 }
 
+.credenciales-demo {
+    background: #eef1ff;
+    border: 1px solid #cfd8ff;
+    border-radius: 10px;
+    color: var(--texto);
+    display: grid;
+    gap: 6px;
+    margin-top: 18px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.credenciales-demo strong {
+    color: var(--azul-oscuro);
+}
+
+.credenciales-demo span {
+    color: var(--texto-suave);
+}
+
+.credenciales-demo code {
+    color: var(--texto);
+    font-family: inherit;
+    font-weight: 700;
+}
+
 .login-subtitulo {
     color: var(--texto-suave);
     font-size: 13px;

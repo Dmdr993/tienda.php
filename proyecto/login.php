@@ -63,6 +63,12 @@ if (empty($_SESSION['csrf_token'])) {
             <div class="error"><?php echo htmlspecialchars($error); ?></div>
         <?php endif; ?>
 
+        <div class="credenciales-demo">
+            <strong>Acceso para revision</strong>
+            <span>Usuario: <code><?php echo htmlspecialchars($config['admin_user'] ?: 'admin'); ?></code></span>
+            <span>Clave: <code>admin123</code></span>
+        </div>
+
         <form method="POST" action="login.php">
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
             <label>Usuario</label>
