@@ -57,7 +57,7 @@ SQL. Las sesiones usan cookies seguras y los formularios que cambian
 datos validan tokens CSRF.
 
 10. PRODUCCIÓN
-El Dockerfile instala PHP 8.3, Apache y mysqli. Railway crea el
+El Dockerfile instala PHP 8.3-FPM, Nginx y mysqli. Railway crea el
 servicio web y MySQL, ejecuta la inicialización automática y publica
 la aplicación mediante HTTPS.
 
