@@ -2,6 +2,8 @@
 
 $config = require dirname(__DIR__) . '/config.php';
 
+mysqli_report(MYSQLI_REPORT_OFF);
+
 foreach (['db_host', 'db_user', 'db_password', 'db_name'] as $requiredKey) {
     if (empty($config[$requiredKey])) {
         fwrite(STDERR, "Falta la configuracion: {$requiredKey}\n");
