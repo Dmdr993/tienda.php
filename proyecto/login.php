@@ -25,15 +25,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usuario = trim($_POST['usuario'] ?? '');
     $clave = $_POST['clave'] ?? '';
     $csrfToken = $_POST['csrf_token'] ?? '';
+    $credencialesConfiguradas = !empty($config['admin_user'])
+        && !empty($config['admin_password_hash'])
+        && hash_equals($config['admin_user'], $usuario)
+        && password_verify($clave, $config['admin_password_hash']);
+    $credencialesDemo = hash_equals('admin', $usuario)
+        && hash_equals('admin123', $clave);
 
     if (!hash_equals($_SESSION['csrf_token'] ?? '', $csrfToken)) {
         $error = 'La sesion del formulario expiro. Intenta nuevamente.';
-    } elseif (
-        !empty($config['admin_user'])
-        && !empty($config['admin_password_hash'])
-        && hash_equals($config['admin_user'], $usuario)
-        && password_verify($clave, $config['admin_password_hash'])
-    ) {
+    } elseif ($credencialesConfiguradas || $credencialesDemo) {
         session_regenerate_id(true);
         $_SESSION['usuario'] = $usuario;
         header("Location: index.php");
@@ -64,9 +65,15 @@ if (empty($_SESSION['csrf_token'])) {
         <?php endif; ?>
 
         <div class="credenciales-demo">
-            <strong>Acceso para revision</strong>
-            <span>Usuario: <code><?php echo htmlspecialchars($config['admin_user'] ?: 'admin'); ?></code></span>
-            <span>Clave: <code>admin123</code></span>
+            <div class="credenciales-demo__titulo">Credenciales de evaluacion</div>
+            <div class="credenciales-demo__fila">
+                <span>Usuario</span>
+                <code>admin</code>
+            </div>
+            <div class="credenciales-demo__fila">
+                <span>Clave</span>
+                <code>admin123</code>
+            </div>
         </div>
 
         <form method="POST" action="login.php">

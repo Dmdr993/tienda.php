@@ -212,30 +212,51 @@ body:has(.login-box) {
 }
 
 .credenciales-demo {
-    background: #eef1ff;
-    border: 1px solid #cfd8ff;
-    border-radius: 10px;
+    background: linear-gradient(135deg, #eef1ff 0%, #f8fbff 100%);
+    border: 1px solid #c8d2ff;
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     color: var(--texto);
     display: grid;
-    gap: 6px;
+    gap: 10px;
     margin-top: 18px;
-    padding: 12px 14px;
+    padding: 14px;
     text-align: left;
     font-size: 13px;
 }
 
-.credenciales-demo strong {
+.credenciales-demo__titulo {
     color: var(--azul-oscuro);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
-.credenciales-demo span {
+.credenciales-demo__fila {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(207, 216, 255, 0.9);
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 10px;
+}
+
+.credenciales-demo__fila span {
     color: var(--texto-suave);
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.credenciales-demo code {
-    color: var(--texto);
-    font-family: inherit;
-    font-weight: 700;
+.credenciales-demo__fila code {
+    background: #1f2530;
+    border-radius: 7px;
+    color: #fff;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 9px;
 }
 
 .login-subtitulo {
