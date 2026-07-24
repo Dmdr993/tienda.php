@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         && hash_equals($config['admin_user'], $usuario)
         && password_verify($clave, $config['admin_password_hash']);
     $credencialesDemo = hash_equals('admin', $usuario)
-        && hash_equals('admin123', $clave);
+        && hash_equals('123456', $clave);
 
     if (!hash_equals($_SESSION['csrf_token'] ?? '', $csrfToken)) {
         $error = 'La sesion del formulario expiro. Intenta nuevamente.';
